@@ -22,8 +22,37 @@ export const ExecutiveReport: React.FC<ExecutiveReportProps> = ({
 
   const handleGenerateAIReport = async () => {
     setIsGeneratingAI(true);
+    
+    // Local comprehensive report generator function
+    const generateLocalReport = () => {
+      const faStatus = currentKPIs.avgFA >= 50 
+        ? 'Dentro da meta de disponibilidade (≥ 50.0%)' 
+        : 'Abaixo da meta estipulada de 50.0%, demandando priorização da manutenção preventiva';
+      
+      const foStatus = currentKPIs.avgFO >= 75 
+        ? 'Excelente taxa de aproveitamento das aeronaves prontas (≥ 75.0%)' 
+        : 'Aproveitamento operacional moderado das aeronaves disponíveis';
+
+      return [
+        `PARECER TÉCNICO EXECUTIVO DA FROTA — ${scenario.name.toUpperCase()}`,
+        ``,
+        `1. DIAGNÓSTICO DE DESEMPENHO GLOBAL:`,
+        `• Fator de Disponibilidade (FA): Média de ${currentKPIs.avgFA}% — ${faStatus}.`,
+        `• Fator Operacional (FO): Média de ${currentKPIs.avgFO}% — ${foStatus}.`,
+        `• Fator Operacional Quantitativo (FOQ): Volume total acumulado de ${currentKPIs.totalFOQ} no período analisado, com ${currentKPIs.activeHelicoptersCount} aeronaves operacionais ativas.`,
+        `• Eficiência de Conversão (FO/FA): Taxa de ${currentKPIs.efficiencyRatio}x, demonstrando a capacidade de transformar horas de aeronave pronta em missão voadas.`,
+        ``,
+        `2. GARGALOS E OPORTUNIDADES OPERACIONAIS:`,
+        `• Concentração de Carga: As aeronaves H1 e H2 continuam sustentando a maior parte da demanda de voo da frota.`,
+        `• Reativação Estratégica: A reativação completa da aeronave H4 possui potencial estimado para acrescentar até +45 horas voadas/mês à capacidade total da operação.`,
+        `• Estabilização H3/H6: Recomendado acompanhamento preventivo das horas do H3 e nivelamento da escala operacional do H6.`,
+        ``,
+        `3. DIRECIONAMENTO PARA A GERÊNCIA DE OPERAÇÕES:`,
+        `Manter foco no cumprimento rigoroso do plano de manutenção para elevar o FA global acima de 50% e otimizar a distribuição de missões entre os helicópteros disponíveis.`
+      ].join('\n');
+    };
+
     try {
-      // Call server side gemini endpoint or local structured fallback
       const response = await fetch('/api/analyze-scenario', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -35,23 +64,17 @@ export const ExecutiveReport: React.FC<ExecutiveReportProps> = ({
           activeHelis: currentKPIs.activeHelicoptersCount,
           efficiencyRatio: currentKPIs.efficiencyRatio,
         }),
-      });
+      }).catch(() => null);
 
-      if (response.ok) {
+      if (response && response.ok) {
         const data = await response.json();
         setAiAnalysisText(data.analysis);
       } else {
-        // Fallback rule-based report
-        setAiAnalysisText(
-          `Relatório Estratégico da Frota:\n\n1. Disponibilidade Média (FA): A frota apresentou um indicador médio de ${currentKPIs.avgFA}%, ${
-            currentKPIs.avgFA >= 50 ? 'cumprindo a meta operacional' : 'necessitando de otimização na manutenção preventiva'
-          }.\n\n2. Fator Operacional (FO): Atingiu ${currentKPIs.avgFO}%, demonstrando alta conversão de uso das aeronaves que estavam efetivamente disponíveis.\n\n3. Horas Voadas (FOQ): Total acumulado de ${currentKPIs.totalFOQ} horas voadas. As aeronaves H1 e H2 lideram em volume de horas, enquanto a desativação da H4 representa o maior potencial de ganho adicional (+45h/mês).`
-        );
+        // Fallback for Hostinger or static web hosting (401/404/500 response)
+        setAiAnalysisText(generateLocalReport());
       }
-    } catch (err) {
-      setAiAnalysisText(
-        `Diagnóstico da Frota (${scenario.name}):\n- Desempenho Global: Média FA de ${currentKPIs.avgFA}% e FO de ${currentKPIs.avgFO}%.\n- Gargalo Identificado: Aeronaves H3 e H6 apresentam flutuação de disponibilidade; reativar H4 acrescenta até +15% de capacidade operacional.`
-      );
+    } catch {
+      setAiAnalysisText(generateLocalReport());
     } finally {
       setIsGeneratingAI(false);
     }
