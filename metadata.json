@@ -1,0 +1,6 @@
+{
+  "name": "Dashboard de Eficiência Operacional - Helicópteros",
+  "description": "Dashboard analítico estilo Power BI/MicroStrategy para simulação de cenários e análise de desempenho da frota de helicópteros (FA, FO, FOQ).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
