@@ -129,7 +129,7 @@ export const FilterSlicers: React.FC<FilterSlicersProps> = ({
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            FOQ (Horas)
+            FOQ (Quantidade)
           </button>
         </div>
       </div>
