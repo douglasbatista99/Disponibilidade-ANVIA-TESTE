@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ResponsiveContainer,
   BarChart,
@@ -12,7 +12,7 @@ import {
   ReferenceLine,
   LabelList,
 } from 'recharts';
-import { OperationalDataset, MonthCode, HelicopterCode, Scenario } from '../../types';
+import { OperationalDataset, MonthCode, HelicopterCode, Scenario, MetricType } from '../../types';
 import { ALL_HELICOPTERS } from '../../data/fleetData';
 
 interface HelicopterComparisonChartProps {
@@ -20,6 +20,7 @@ interface HelicopterComparisonChartProps {
   compareDataset?: OperationalDataset;
   selectedMonths: MonthCode[];
   selectedHelicopters: HelicopterCode[];
+  activeMetric?: MetricType | 'ALL';
   scenario: Scenario;
   compareScenario?: Scenario;
 }
@@ -29,10 +30,17 @@ export const HelicopterComparisonChart: React.FC<HelicopterComparisonChartProps>
   compareDataset,
   selectedMonths,
   selectedHelicopters,
+  activeMetric,
   scenario,
   compareScenario,
 }) => {
   const [metric, setMetric] = useState<'FA' | 'FO' | 'FOQ'>('FA');
+
+  useEffect(() => {
+    if (activeMetric && activeMetric !== 'ALL') {
+      setMetric(activeMetric);
+    }
+  }, [activeMetric]);
 
   // Compute average metric per helicopter over selected months
   const chartData = ALL_HELICOPTERS.filter((h) => selectedHelicopters.includes(h)).map((h) => {

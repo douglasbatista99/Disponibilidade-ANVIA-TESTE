@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -12,7 +12,7 @@ import {
   ReferenceLine,
   LabelList,
 } from 'recharts';
-import { OperationalDataset, MonthCode, HelicopterCode, Scenario } from '../../types';
+import { OperationalDataset, MonthCode, HelicopterCode, Scenario, MetricType } from '../../types';
 import { ALL_HELICOPTERS } from '../../data/fleetData';
 
 interface TrendChartProps {
@@ -20,6 +20,7 @@ interface TrendChartProps {
   compareDataset?: OperationalDataset;
   selectedMonths: MonthCode[];
   selectedHelicopters: HelicopterCode[];
+  activeMetric?: MetricType | 'ALL';
   scenario: Scenario;
   compareScenario?: Scenario;
 }
@@ -29,10 +30,17 @@ export const TrendChart: React.FC<TrendChartProps> = ({
   compareDataset,
   selectedMonths,
   selectedHelicopters,
+  activeMetric,
   scenario,
   compareScenario,
 }) => {
   const [metricMode, setMetricMode] = useState<'COMBINED' | 'FA' | 'FO' | 'FOQ'>('COMBINED');
+
+  useEffect(() => {
+    if (activeMetric) {
+      setMetricMode(activeMetric === 'ALL' ? 'COMBINED' : activeMetric);
+    }
+  }, [activeMetric]);
 
   const activeHelis = selectedHelicopters.length > 0 ? selectedHelicopters : ALL_HELICOPTERS;
 

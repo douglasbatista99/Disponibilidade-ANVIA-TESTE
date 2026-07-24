@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { OperationalDataset, MonthCode, HelicopterCode, MetricType } from '../../types';
 import { ALL_HELICOPTERS } from '../../data/fleetData';
 
@@ -6,14 +6,22 @@ interface HeatmapMatrixProps {
   dataset: OperationalDataset;
   selectedMonths: MonthCode[];
   selectedHelicopters: HelicopterCode[];
+  activeMetric?: MetricType | 'ALL';
 }
 
 export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
   dataset,
   selectedMonths,
   selectedHelicopters,
+  activeMetric,
 }) => {
   const [metric, setMetric] = useState<MetricType>('FA');
+
+  useEffect(() => {
+    if (activeMetric && activeMetric !== 'ALL') {
+      setMetric(activeMetric);
+    }
+  }, [activeMetric]);
 
   const visibleHelis = ALL_HELICOPTERS.filter((h) => selectedHelicopters.includes(h));
   const rows = dataset[metric].filter((m) => selectedMonths.includes(m.month));

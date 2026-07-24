@@ -188,6 +188,7 @@ export default function App() {
                   compareDataset={compareDataset}
                   selectedMonths={filterState.selectedMonths}
                   selectedHelicopters={filterState.selectedHelicopters}
+                  activeMetric={filterState.activeMetric}
                   scenario={activeScenario}
                   compareScenario={compareScenario}
                 />
@@ -199,6 +200,7 @@ export default function App() {
                     compareDataset={compareDataset}
                     selectedMonths={filterState.selectedMonths}
                     selectedHelicopters={filterState.selectedHelicopters}
+                    activeMetric={filterState.activeMetric}
                     scenario={activeScenario}
                     compareScenario={compareScenario}
                   />
@@ -207,6 +209,7 @@ export default function App() {
                     dataset={currentDataset}
                     selectedMonths={filterState.selectedMonths}
                     selectedHelicopters={filterState.selectedHelicopters}
+                    activeMetric={filterState.activeMetric}
                   />
                 </div>
 
@@ -242,6 +245,7 @@ export default function App() {
                 dataset={currentDataset}
                 selectedMonths={filterState.selectedMonths}
                 selectedHelicopters={filterState.selectedHelicopters}
+                activeMetric={filterState.activeMetric}
                 scenario={activeScenario}
                 onExportCSV={handleExportCSV}
               />

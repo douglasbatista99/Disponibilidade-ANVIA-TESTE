@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Table, Search, Download, ArrowUpDown, ShieldCheck, Activity, Clock, Layers } from 'lucide-react';
 import { OperationalDataset, MonthCode, HelicopterCode, MetricType, Scenario } from '../types';
 import { ALL_HELICOPTERS } from '../data/fleetData';
@@ -7,6 +7,7 @@ interface MatrixDataTableProps {
   dataset: OperationalDataset;
   selectedMonths: MonthCode[];
   selectedHelicopters: HelicopterCode[];
+  activeMetric?: MetricType | 'ALL';
   scenario: Scenario;
   onExportCSV: () => void;
 }
@@ -15,10 +16,17 @@ export const MatrixDataTable: React.FC<MatrixDataTableProps> = ({
   dataset,
   selectedMonths,
   selectedHelicopters,
+  activeMetric,
   scenario,
   onExportCSV,
 }) => {
   const [metric, setMetric] = useState<MetricType | 'ALL'>('ALL');
+
+  useEffect(() => {
+    if (activeMetric) {
+      setMetric(activeMetric);
+    }
+  }, [activeMetric]);
   const [searchTerm, setSearchTerm] = useState('');
   const [sortAsc, setSortAsc] = useState(true);
 
