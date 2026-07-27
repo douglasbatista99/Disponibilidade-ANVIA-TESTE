@@ -119,7 +119,7 @@ export const FilterSlicers: React.FC<FilterSlicersProps> = ({
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
             }`}
           >
-            FO (Operac.)
+            FO (Orgânica)
           </button>
           <button
             onClick={() => onFilterChange({ activeMetric: 'FOQ' })}

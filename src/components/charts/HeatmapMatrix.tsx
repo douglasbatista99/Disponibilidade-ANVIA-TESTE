@@ -84,7 +84,7 @@ export const HeatmapMatrix: React.FC<HeatmapMatrixProps> = ({
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            FO (Operac.)
+            FO (Orgânica)
           </button>
           <button
             onClick={() => setMetric('FOQ')}
